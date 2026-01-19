@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  homeassistant:
+    image: lscr.io/linuxserver/homeassistant:latest
+    container_name: homeassistant
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ha_config:/config
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "8123:8123"
+    environment:
+      - TZ=Asia/Bahrain
+
+volumes:
+  ha_config:
+ #add in config.yaml
+    #http:
+          #use_x_forwarded_for: true
+          #trusted_proxies:
+          #- 172.16.0.0/12
+          #- 127.0.0.1
+          # - ::1
+
